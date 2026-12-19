@@ -4,6 +4,9 @@ return {
     servers = {
       -- Ruff and BasedPyright handle Python, exclude pylsp from Mason auto-enable.
       pylsp = { enabled = false },
+      -- basedpyright answers cancelled pull-diagnostic requests with an empty report,
+      -- which wipes diagnostics while typing. Push diagnostics don't have that problem.
+      basedpyright = { init_options = { disablePullDiagnostics = true } },
     },
     diagnostics = {
       virtual_text = {
